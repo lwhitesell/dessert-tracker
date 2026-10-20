@@ -1,0 +1,307 @@
+import { useState } from "react";
+
+const STATUS_OPTIONS = [
+  { value: "want-to-try", label: "Want to try" },
+  { value: "made-it", label: "Made it" },
+];
+const TYPE_OPTIONS = [
+  { value: "cookie", label: "Cookie" },
+  { value: "cake", label: "Cake" },
+  { value: "pie", label: "Pie" },
+  { value: "pastry", label: "Pastry" },
+  { value: "other", label: "Other" },
+];
+
+const RECIPE_RATINGS = [1, 2, 3, 4, 5];
+
+function AddRecipeForm({ onFormSubmit }) {
+  const [newRecipe, setNewRecipe] = useState({
+    name: "",
+    type: "",
+    status: "",
+  });
+
+  function handleNameChange(e) {
+    setNewRecipe({ ...newRecipe, name: e.target.value });
+  }
+
+  function handleTypeChange(e) {
+    setNewRecipe({ ...newRecipe, type: e.target.value });
+  }
+
+  function handleStatusChange(e) {
+    setNewRecipe({ ...newRecipe, status: e.target.value });
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+
+    if (newRecipe.name.trim().length === 0) {
+      alert("Please enter a name");
+      return;
+    }
+
+    const newRecipeId = crypto.randomUUID();
+    onFormSubmit({ id: newRecipeId, ...newRecipe });
+    setNewRecipe({ name: "", status: "", type: "" });
+  }
+
+  return (
+    <form onSubmit={handleFormSubmit}>
+      <div>
+        <label htmlFor="recipe-name">Recipe Name: </label>
+        <input
+          type="text"
+          id="recipe-name"
+          name="recipe-name"
+          value={newRecipe.name}
+          onChange={handleNameChange}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="type-select">Recipe Type: </label>
+        <select
+          name="recipe-types"
+          id="type-select"
+          value={newRecipe.type}
+          onChange={handleTypeChange}
+          required
+        >
+          <option value="">Please choose a recipe type</option>
+          {TYPE_OPTIONS.map((type) => {
+            return (
+              <option key={type.value} value={type.value}>
+                {type.label}
+              </option>
+            );
+          })}
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Select a status: </legend>
+        {STATUS_OPTIONS.map((status) => {
+          return (
+            <div key={status.value}>
+              <label>
+                <input
+                  type="radio"
+                  name="status"
+                  value={status.value}
+                  checked={newRecipe.status === status.value}
+                  onChange={handleStatusChange}
+                  required
+                />
+                {status.label}
+              </label>
+            </div>
+          );
+        })}
+      </fieldset>
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+function RecipeList({ recipes, onDelete, onStatusUpdate, onRatingChange }) {
+  const recipeListItems = recipes.map((recipe) => (
+    <li key={recipe.id}>
+      <h2>{recipe.name}</h2>
+      <p>
+        Type: {TYPE_OPTIONS.find((type) => type.value === recipe.type).label}
+      </p>
+      <p>
+        Status:{" "}
+        {STATUS_OPTIONS.find((status) => status.value === recipe.status).label}
+        {recipe.status === "want-to-try" && (
+          <button type="button" onClick={() => onStatusUpdate(recipe.id)}>
+            Recipe Made
+          </button>
+        )}
+      </p>
+
+      {recipe.status === "made-it" && (
+        <RecipeRating
+          onRatingChange={onRatingChange}
+          recipeId={recipe.id}
+          rating={recipe.rating}
+        />
+      )}
+      <button type="button" onClick={() => onDelete(recipe.id)}>
+        Delete
+      </button>
+    </li>
+  ));
+
+  return <ul>{recipeListItems}</ul>;
+}
+
+function RecipeRating({ onRatingChange, recipeId, rating }) {
+  function handleRatingChange(e) {
+    onRatingChange(recipeId, Number(e.target.value));
+  }
+
+  return (
+    <fieldset>
+      <legend>Rating:</legend>
+      {RECIPE_RATINGS.map((recipeRating) => {
+        return (
+          <label key={recipeRating}>
+            <input
+              type="radio"
+              name={recipeId + "-rating"}
+              value={recipeRating}
+              onChange={handleRatingChange}
+              checked={rating === recipeRating}
+            />
+            {recipeRating}
+          </label>
+        );
+      })}
+    </fieldset>
+  );
+}
+
+function RecipeFilter({ legend, filters, selections, onFilterUpdate }) {
+  function handleFilterUpdate(e) {
+    onFilterUpdate(e.target.value);
+  }
+
+  const filterInputs = filters.map((filter) => (
+    <label key={filter.value}>
+      <input
+        type="checkbox"
+        name="filter"
+        onChange={handleFilterUpdate}
+        value={filter.value}
+        checked={selections.has(filter.value)}
+      />
+      {filter.label}
+    </label>
+  ));
+
+  return (
+    <fieldset>
+      <legend>{legend}</legend>
+      {filterInputs}
+    </fieldset>
+  );
+}
+
+function App() {
+  const [recipes, setRecipes] = useState([
+    {
+      id: 1,
+      name: "Brown butter chocolate chip cookies",
+      type: "cookie",
+      status: "made-it",
+    },
+    {
+      id: 2,
+      name: "Lemon blueberry cake",
+      type: "cake",
+      status: "want-to-try",
+    },
+    {
+      id: 3,
+      name: "Apple pie with lattice crust",
+      type: "pie",
+      status: "made-it",
+    },
+  ]);
+
+  const [selectedStatusFilters, setSelectedStatusFilters] = useState(new Set());
+  const [selectedTypeFilters, setSelectedTypeFilters] = useState(new Set());
+
+  const visibleRecipes = recipes.filter((recipe) => {
+    return (
+      (selectedStatusFilters.size === 0 ||
+        selectedStatusFilters.has(recipe.status)) &&
+      (selectedTypeFilters.size === 0 || selectedTypeFilters.has(recipe.type))
+    );
+  });
+
+  return (
+    <>
+      <h1>Dessert Tracker</h1>
+      <AddRecipeForm
+        onFormSubmit={(recipe) => setRecipes([...recipes, recipe])}
+      />
+      <RecipeFilter
+        legend={"Filter by Status"}
+        filters={STATUS_OPTIONS}
+        selections={selectedStatusFilters}
+        onFilterUpdate={(newFilter) => {
+          setSelectedStatusFilters((prevFilters) => {
+            const newFilters = new Set(prevFilters);
+            prevFilters.has(newFilter)
+              ? newFilters.delete(newFilter)
+              : newFilters.add(newFilter);
+            return newFilters;
+          });
+        }}
+      />
+      <RecipeFilter
+        legend={"Filter by Type"}
+        filters={TYPE_OPTIONS}
+        selections={selectedTypeFilters}
+        onFilterUpdate={(newFilter) => {
+          setSelectedTypeFilters((prevFilters) => {
+            const newFilters = new Set(prevFilters);
+            prevFilters.has(newFilter)
+              ? newFilters.delete(newFilter)
+              : newFilters.add(newFilter);
+            return newFilters;
+          });
+        }}
+      />
+      <button
+        type="button"
+        onClick={() => {
+          setSelectedStatusFilters(new Set());
+          setSelectedTypeFilters(new Set());
+        }}
+      >
+        Clear filters
+      </button>
+
+      {visibleRecipes.length === 0 && recipes.length > 0 && (
+        <p>There are no recipes that match the current filters.</p>
+      )}
+
+      {recipes.length === 0 ? (
+        <p>There are no recipes. Add your first one now! </p>
+      ) : (
+        <RecipeList
+          recipes={visibleRecipes}
+          onDelete={(recipeId) => {
+            setRecipes(recipes.filter((recipe) => recipe.id !== recipeId));
+          }}
+          onStatusUpdate={(recipeId) => {
+            const updatedRecipes = recipes.map((recipe) => {
+              if (recipe.id === recipeId) {
+                return { ...recipe, status: "made-it" };
+              } else {
+                return recipe;
+              }
+            });
+            setRecipes(updatedRecipes);
+          }}
+          onRatingChange={(recipeId, rating) => {
+            const updatedRecipes = recipes.map((recipe) => {
+              if (recipe.id === recipeId) {
+                return { ...recipe, rating: rating };
+              } else {
+                return recipe;
+              }
+            });
+            setRecipes(updatedRecipes);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+export default App;
