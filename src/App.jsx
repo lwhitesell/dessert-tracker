@@ -1,18 +1,23 @@
+/**
+    [ ] Sort by name (A to Z) and by rating (highest first), plus the original "as added" order
+    [ ] Only one sort is active at a time
+    [ ] Sorting works together with the filters
+    [ ] Unrated recipes land somewhere defined and consistent
+    [ ] Name sorting ignores upper and lower case
+    [ ] Switching back to "as added" restores the original order
+    [ ] A newly added recipe appears in the right position for the active sort
+    [ ] Sorting never loses or alters recipes
+ */
+
 import { useState } from "react";
-
-const STATUS_OPTIONS = [
-  { value: "want-to-try", label: "Want to try" },
-  { value: "made-it", label: "Made it" },
-];
-const TYPE_OPTIONS = [
-  { value: "cookie", label: "Cookie" },
-  { value: "cake", label: "Cake" },
-  { value: "pie", label: "Pie" },
-  { value: "pastry", label: "Pastry" },
-  { value: "other", label: "Other" },
-];
-
-const RECIPE_RATINGS = [1, 2, 3, 4, 5];
+import {
+  STATUS_MADE_IT,
+  STATUS_WANT_TO_TRY,
+  STATUS_OPTIONS,
+  TYPE_OPTIONS,
+  RECIPE_RATINGS,
+} from "./constants";
+import { EXAMPLE_RECIPES } from "./data/exampleRecipes";
 
 function AddRecipeForm({ onFormSubmit }) {
   const [newRecipe, setNewRecipe] = useState({
@@ -109,19 +114,22 @@ function RecipeList({ recipes, onDelete, onStatusUpdate, onRatingChange }) {
     <li key={recipe.id}>
       <h2>{recipe.name}</h2>
       <p>
-        Type: {TYPE_OPTIONS.find((type) => type.value === recipe.type).label}
+        Type:{" "}
+        {TYPE_OPTIONS.find((type) => type.value === recipe.type)?.label ??
+          recipe.type}
       </p>
       <p>
         Status:{" "}
-        {STATUS_OPTIONS.find((status) => status.value === recipe.status).label}
-        {recipe.status === "want-to-try" && (
+        {STATUS_OPTIONS.find((status) => status.value === recipe.status)
+          ?.label ?? recipe.status}
+        {recipe.status === STATUS_WANT_TO_TRY && (
           <button type="button" onClick={() => onStatusUpdate(recipe.id)}>
             Recipe Made
           </button>
         )}
       </p>
 
-      {recipe.status === "made-it" && (
+      {recipe.status === STATUS_MADE_IT && (
         <RecipeRating
           onRatingChange={onRatingChange}
           recipeId={recipe.id}
@@ -190,26 +198,7 @@ function RecipeFilter({ legend, filters, selections, onFilterUpdate }) {
 }
 
 function App() {
-  const [recipes, setRecipes] = useState([
-    {
-      id: 1,
-      name: "Brown butter chocolate chip cookies",
-      type: "cookie",
-      status: "made-it",
-    },
-    {
-      id: 2,
-      name: "Lemon blueberry cake",
-      type: "cake",
-      status: "want-to-try",
-    },
-    {
-      id: 3,
-      name: "Apple pie with lattice crust",
-      type: "pie",
-      status: "made-it",
-    },
-  ]);
+  const [recipes, setRecipes] = useState(EXAMPLE_RECIPES);
 
   const [selectedStatusFilters, setSelectedStatusFilters] = useState(new Set());
   const [selectedTypeFilters, setSelectedTypeFilters] = useState(new Set());
@@ -221,6 +210,13 @@ function App() {
       (selectedTypeFilters.size === 0 || selectedTypeFilters.has(recipe.type))
     );
   });
+
+  const recipesMade = recipes.filter(
+    (recipe) => recipe.status === STATUS_MADE_IT,
+  );
+  const recipesToTry = recipes.filter(
+    (recipe) => recipe.status === STATUS_WANT_TO_TRY,
+  );
 
   return (
     <>
@@ -265,6 +261,10 @@ function App() {
       >
         Clear filters
       </button>
+      <div>
+        <span>Recipes made: {recipesMade.length} </span>
+        <span>Recipes to try: {recipesToTry.length}</span>
+      </div>
 
       {visibleRecipes.length === 0 && recipes.length > 0 && (
         <p>There are no recipes that match the current filters.</p>
@@ -281,7 +281,7 @@ function App() {
           onStatusUpdate={(recipeId) => {
             const updatedRecipes = recipes.map((recipe) => {
               if (recipe.id === recipeId) {
-                return { ...recipe, status: "made-it" };
+                return { ...recipe, status: STATUS_MADE_IT };
               } else {
                 return recipe;
               }
