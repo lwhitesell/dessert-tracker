@@ -14,4 +14,14 @@ export const TYPE_OPTIONS = [
   { value: "other", label: "Other" },
 ];
 
+export const SORT_AS_ADDED = "as-needed";
+export const SORT_NAME = "name";
+export const SORT_RATING = "rating";
+
+export const SORT_OPTIONS = [
+  { value: SORT_AS_ADDED, label: "As Added" },
+  { value: SORT_NAME, label: "Name (A to Z)" },
+  { value: SORT_RATING, label: "Rating (hight to low)" },
+];
+
 export const RECIPE_RATINGS = [1, 2, 3, 4, 5];

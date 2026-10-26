@@ -1,14 +1,3 @@
-/**
-    [ ] Sort by name (A to Z) and by rating (highest first), plus the original "as added" order
-    [ ] Only one sort is active at a time
-    [ ] Sorting works together with the filters
-    [ ] Unrated recipes land somewhere defined and consistent
-    [ ] Name sorting ignores upper and lower case
-    [ ] Switching back to "as added" restores the original order
-    [ ] A newly added recipe appears in the right position for the active sort
-    [ ] Sorting never loses or alters recipes
- */
-
 import { useState } from "react";
 import {
   STATUS_MADE_IT,
@@ -16,6 +5,10 @@ import {
   STATUS_OPTIONS,
   TYPE_OPTIONS,
   RECIPE_RATINGS,
+  SORT_OPTIONS,
+  SORT_NAME,
+  SORT_RATING,
+  SORT_AS_ADDED,
 } from "./constants";
 import { EXAMPLE_RECIPES } from "./data/exampleRecipes";
 
@@ -202,6 +195,7 @@ function App() {
 
   const [selectedStatusFilters, setSelectedStatusFilters] = useState(new Set());
   const [selectedTypeFilters, setSelectedTypeFilters] = useState(new Set());
+  const [selectedSort, setSelectedSort] = useState(SORT_AS_ADDED);
 
   const visibleRecipes = recipes.filter((recipe) => {
     return (
@@ -210,6 +204,19 @@ function App() {
       (selectedTypeFilters.size === 0 || selectedTypeFilters.has(recipe.type))
     );
   });
+
+  let sortedRecipes;
+  if (selectedSort === SORT_NAME) {
+    sortedRecipes = visibleRecipes.toSorted((a, b) =>
+      a.name.toLowerCase().localeCompare(b.name.toLowerCase()),
+    );
+  } else if (selectedSort === SORT_RATING) {
+    sortedRecipes = visibleRecipes.toSorted(
+      (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
+    );
+  } else {
+    sortedRecipes = visibleRecipes;
+  }
 
   const recipesMade = recipes.filter(
     (recipe) => recipe.status === STATUS_MADE_IT,
@@ -262,6 +269,22 @@ function App() {
         Clear filters
       </button>
       <div>
+        <label>
+          Sort by:
+          <select
+            name="sort-behavior"
+            value={selectedSort}
+            onChange={(e) => setSelectedSort(e.target.value)}
+          >
+            {SORT_OPTIONS.map((sortOption) => (
+              <option key={sortOption.value} value={sortOption.value}>
+                {sortOption.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div>
         <span>Recipes made: {recipesMade.length} </span>
         <span>Recipes to try: {recipesToTry.length}</span>
       </div>
@@ -274,7 +297,7 @@ function App() {
         <p>There are no recipes. Add your first one now! </p>
       ) : (
         <RecipeList
-          recipes={visibleRecipes}
+          recipes={sortedRecipes}
           onDelete={(recipeId) => {
             setRecipes(recipes.filter((recipe) => recipe.id !== recipeId));
           }}
