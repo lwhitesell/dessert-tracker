@@ -102,7 +102,78 @@ function AddRecipeForm({ onFormSubmit }) {
   );
 }
 
-function RecipeList({ recipes, onDelete, onStatusUpdate, onRatingChange }) {
+function EditRecipeForm({ recipeToEdit, onCancel, onSave }) {
+  const [modifiedRecipe, setModifiedRecipe] = useState({
+    name: recipeToEdit.name,
+    type: recipeToEdit.type,
+  });
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+
+    if (modifiedRecipe.name.trim().length === 0) {
+      alert("Please enter a name");
+      return;
+    }
+
+    onSave(modifiedRecipe);
+  }
+
+  return (
+    <form onSubmit={handleFormSubmit}>
+      <div>
+        <label>
+          Recipe Name:
+          <input
+            type="text"
+            name="recipe-name"
+            value={modifiedRecipe.name}
+            onChange={(e) =>
+              setModifiedRecipe({ ...modifiedRecipe, name: e.target.value })
+            }
+            required
+          />
+        </label>
+      </div>
+      <div>
+        <label>
+          Recipe Type:
+          <select
+            name="recipe-types"
+            value={modifiedRecipe.type}
+            onChange={(e) =>
+              setModifiedRecipe({ ...modifiedRecipe, type: e.target.value })
+            }
+            required
+          >
+            <option value="">Please choose a recipe type</option>
+            {TYPE_OPTIONS.map((type) => {
+              return (
+                <option key={type.value} value={type.value}>
+                  {type.label}
+                </option>
+              );
+            })}
+          </select>
+        </label>
+      </div>
+      <button type="button" onClick={() => onCancel()}>
+        Cancel
+      </button>
+      <button type="submit">Save</button>
+    </form>
+  );
+}
+
+function RecipeList({
+  recipes,
+  onDelete,
+  onStatusUpdate,
+  onRatingChange,
+  onRecipeEdit,
+}) {
+  const [editRecipe, setEditRecipe] = useState("");
+
   const recipeListItems = recipes.map((recipe) => (
     <li key={recipe.id}>
       <h2>{recipe.name}</h2>
@@ -129,9 +200,24 @@ function RecipeList({ recipes, onDelete, onStatusUpdate, onRatingChange }) {
           rating={recipe.rating}
         />
       )}
+      {editRecipe !== recipe.id && (
+        <button type="button" onClick={() => setEditRecipe(recipe.id)}>
+          Edit
+        </button>
+      )}
       <button type="button" onClick={() => onDelete(recipe.id)}>
         Delete
       </button>
+      {editRecipe === recipe.id && (
+        <EditRecipeForm
+          recipeToEdit={recipe}
+          onCancel={() => setEditRecipe("")}
+          onSave={(changes) => {
+            onRecipeEdit(recipe.id, changes);
+            setEditRecipe("");
+          }}
+        />
+      )}
     </li>
   ));
 
@@ -315,6 +401,16 @@ function App() {
             const updatedRecipes = recipes.map((recipe) => {
               if (recipe.id === recipeId) {
                 return { ...recipe, rating: rating };
+              } else {
+                return recipe;
+              }
+            });
+            setRecipes(updatedRecipes);
+          }}
+          onRecipeEdit={(recipeId, changes) => {
+            const updatedRecipes = recipes.map((recipe) => {
+              if (recipe.id === recipeId) {
+                return { ...recipe, ...changes };
               } else {
                 return recipe;
               }
