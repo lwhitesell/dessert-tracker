@@ -60,15 +60,15 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 
 ## Version 1 Acceptance Checklist
 
-1. [ ] I can add three recipes of different types and statuses
-2. [ ] Filtering by "cookie" shows only cookies, and adding "made it" narrows it further
-3. [ ] I can rate a made recipe, change the rating, and see it update
-4. [ ] Marking a "want to try" recipe as made unlocks rating on it
-5. [ ] Deleting a recipe removes only that recipe, even if two have the same name
-6. [ ] Changing a filter never loses or alters my actual recipes
-7. [ ] Adding or deleting while a filter is active behaves sensibly
-8. [ ] Deleting every recipe shows only the "add your first one" message
-9. [ ] Filtering to something with no matches shows only the no-match message
+1. [x] I can add three recipes of different types and statuses
+2. [x] Filtering by "cookie" shows only cookies, and adding "made it" narrows it further
+3. [x] I can rate a made recipe, change the rating, and see it update
+4. [x] Marking a "want to try" recipe as made unlocks rating on it
+5. [x] Deleting a recipe removes only that recipe, even if two have the same name
+6. [x] Changing a filter never loses or alters my actual recipes
+7. [x] Adding or deleting while a filter is active behaves sensibly
+8. [x] Deleting every recipe shows only the "add your first one" message
+9. [x] Filtering to something with no matches shows only the no-match message
 
 ---
 
@@ -76,30 +76,28 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 
 ### 1. Stats
 
-- [ ] Shows how many recipes I've made and how many are still "want to try"
-- [ ] Updates immediately when a recipe is added, deleted, or marked as made
-- [ ] Shows sensible numbers when there are no recipes
-- **Decide:** do the counts cover all recipes or only the filtered ones? The display should say which.
+- [x] Shows how many recipes I've made and how many are still "want to try"
+- [x] Updates immediately when a recipe is added, deleted, or marked as made
+- [x] Shows sensible numbers when there are no recipes
 
 ### 2. Sorting
 
-- [ ] Sort by name (A to Z) and by rating (highest first), plus the original "as added" order
-- [ ] Only one sort is active at a time
-- [ ] Sorting works together with the filters
-- [ ] Unrated recipes land somewhere defined and consistent
-- [ ] Name sorting ignores upper and lower case
-- [ ] Switching back to "as added" restores the original order
-- [ ] A newly added recipe appears in the right position for the active sort
-- [ ] Sorting never loses or alters recipes
+- [x] Sort by name (A to Z) and by rating (highest first), plus the original "as added" order
+- [x] Only one sort is active at a time
+- [x] Sorting works together with the filters
+- [x] Unrated recipes land somewhere defined and consistent
+- [x] Name sorting ignores upper and lower case
+- [x] Switching back to "as added" restores the original order
+- [x] A newly added recipe appears in the right position for the active sort
+- [x] Sorting never loses or alters recipes
 
 ### 3. Editing a recipe
 
-- [ ] Name and type can be edited after creation
-- [ ] The same validation as adding applies, including whitespace-only names
-- [ ] The user can cancel without changing anything
-- [ ] Editing keeps the recipe's id, status, and rating
-- [ ] Editing while a filter is on behaves sensibly (e.g. changing a type so it no longer matches)
-- **Decide:** can several recipes be in edit mode at once?
+- [x] Name and type can be edited after creation
+- [x] The same validation as adding applies, including whitespace-only names
+- [x] The user can cancel without changing anything
+- [x] Editing keeps the recipe's id, status, and rating
+- [x] Editing while a filter is on behaves sensibly (e.g. changing a type so it no longer matches)
 
 ### 4. Saving across refreshes
 
@@ -108,14 +106,12 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 - [ ] First visit with nothing saved shows what I decide (sample recipes or an empty list)
 - [ ] If I delete everything and refresh, it stays empty and the samples don't come back
 - [ ] Unreadable or corrupted saved data doesn't crash the app
-- **Decide:** do filters and the sort choice persist, or reset?
 
 ### 5. Ingredients and notes
 
 - [ ] A recipe can have optional ingredients and free-text notes
 - [ ] They're hidden by default and can be expanded
 - [ ] Recipes without them (including older saved ones) still display correctly
-- **Decide:** can they be set only when adding, or also when editing?
 
 ### 6. Theme
 

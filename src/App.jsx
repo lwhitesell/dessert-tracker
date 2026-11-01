@@ -1,3 +1,11 @@
+/**
+ * - [ ] Recipes are still there after a refresh or closing the tab
+ * - [ ] Add, delete, rating, status changes, and edits are all saved
+ * - [ ] First visit with nothing saved shows what I decide (sample recipes or an empty list)
+ * - [ ] If I delete everything and refresh, it stays empty and the samples don't come back
+ * - [ ] Unreadable or corrupted saved data doesn't crash the app
+ */
+
 import { useState } from "react";
 import {
   STATUS_MADE_IT,
@@ -102,21 +110,21 @@ function AddRecipeForm({ onFormSubmit }) {
   );
 }
 
-function EditRecipeForm({ recipeToEdit, onCancel, onSave }) {
-  const [modifiedRecipe, setModifiedRecipe] = useState({
-    name: recipeToEdit.name,
-    type: recipeToEdit.type,
+function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
+  const [draft, setDraft] = useState({
+    name: originalRecipe.name,
+    type: originalRecipe.type,
   });
 
   function handleFormSubmit(e) {
     e.preventDefault();
 
-    if (modifiedRecipe.name.trim().length === 0) {
+    if (draft.name.trim().length === 0) {
       alert("Please enter a name");
       return;
     }
 
-    onSave(modifiedRecipe);
+    onSave(draft);
   }
 
   return (
@@ -127,10 +135,8 @@ function EditRecipeForm({ recipeToEdit, onCancel, onSave }) {
           <input
             type="text"
             name="recipe-name"
-            value={modifiedRecipe.name}
-            onChange={(e) =>
-              setModifiedRecipe({ ...modifiedRecipe, name: e.target.value })
-            }
+            value={draft.name}
+            onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             required
           />
         </label>
@@ -140,10 +146,8 @@ function EditRecipeForm({ recipeToEdit, onCancel, onSave }) {
           Recipe Type:
           <select
             name="recipe-types"
-            value={modifiedRecipe.type}
-            onChange={(e) =>
-              setModifiedRecipe({ ...modifiedRecipe, type: e.target.value })
-            }
+            value={draft.type}
+            onChange={(e) => setDraft({ ...draft, type: e.target.value })}
             required
           >
             <option value="">Please choose a recipe type</option>
@@ -157,7 +161,7 @@ function EditRecipeForm({ recipeToEdit, onCancel, onSave }) {
           </select>
         </label>
       </div>
-      <button type="button" onClick={() => onCancel()}>
+      <button type="button" onClick={onCancel}>
         Cancel
       </button>
       <button type="submit">Save</button>
@@ -172,7 +176,7 @@ function RecipeList({
   onRatingChange,
   onRecipeEdit,
 }) {
-  const [editRecipe, setEditRecipe] = useState("");
+  const [recipeBeingEditedId, setRecipeBeingEditedId] = useState(null);
 
   const recipeListItems = recipes.map((recipe) => (
     <li key={recipe.id}>
@@ -200,21 +204,21 @@ function RecipeList({
           rating={recipe.rating}
         />
       )}
-      {editRecipe !== recipe.id && (
-        <button type="button" onClick={() => setEditRecipe(recipe.id)}>
+      {recipeBeingEditedId !== recipe.id && (
+        <button type="button" onClick={() => setRecipeBeingEditedId(recipe.id)}>
           Edit
         </button>
       )}
       <button type="button" onClick={() => onDelete(recipe.id)}>
         Delete
       </button>
-      {editRecipe === recipe.id && (
+      {recipeBeingEditedId === recipe.id && (
         <EditRecipeForm
-          recipeToEdit={recipe}
-          onCancel={() => setEditRecipe("")}
+          originalRecipe={recipe}
+          onCancel={() => setRecipeBeingEditedId(null)}
           onSave={(changes) => {
             onRecipeEdit(recipe.id, changes);
-            setEditRecipe("");
+            setRecipeBeingEditedId(null);
           }}
         />
       )}
