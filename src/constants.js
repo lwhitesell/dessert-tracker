@@ -25,3 +25,5 @@ export const SORT_OPTIONS = [
 ];
 
 export const RECIPE_RATINGS = [1, 2, 3, 4, 5];
+
+export const RECIPES_STORAGE_KEY = "dessert-tracker-recipes";

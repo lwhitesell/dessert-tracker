@@ -101,11 +101,11 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 
 ### 4. Saving across refreshes
 
-- [ ] Recipes are still there after a refresh or closing the tab
-- [ ] Add, delete, rating, status changes, and edits are all saved
-- [ ] First visit with nothing saved shows what I decide (sample recipes or an empty list)
-- [ ] If I delete everything and refresh, it stays empty and the samples don't come back
-- [ ] Unreadable or corrupted saved data doesn't crash the app
+- [x] Recipes are still there after a refresh or closing the tab
+- [x] Add, delete, rating, status changes, and edits are all saved
+- [x] First visit with nothing saved shows what I decide (sample recipes or an empty list)
+- [x] If I delete everything and refresh, it stays empty and the samples don't come back
+- [x] Unreadable or corrupted saved data doesn't crash the app
 
 ### 5. Ingredients and notes
 

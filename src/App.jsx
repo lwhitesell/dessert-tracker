@@ -1,12 +1,4 @@
-/**
- * - [ ] Recipes are still there after a refresh or closing the tab
- * - [ ] Add, delete, rating, status changes, and edits are all saved
- * - [ ] First visit with nothing saved shows what I decide (sample recipes or an empty list)
- * - [ ] If I delete everything and refresh, it stays empty and the samples don't come back
- * - [ ] Unreadable or corrupted saved data doesn't crash the app
- */
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   STATUS_MADE_IT,
   STATUS_WANT_TO_TRY,
@@ -17,6 +9,7 @@ import {
   SORT_NAME,
   SORT_RATING,
   SORT_AS_ADDED,
+  RECIPES_STORAGE_KEY,
 } from "./constants";
 import { EXAMPLE_RECIPES } from "./data/exampleRecipes";
 
@@ -281,11 +274,29 @@ function RecipeFilter({ legend, filters, selections, onFilterUpdate }) {
 }
 
 function App() {
-  const [recipes, setRecipes] = useState(EXAMPLE_RECIPES);
+  const [recipes, setRecipes] = useState(() => {
+    try {
+      const cachedData = localStorage.getItem(RECIPES_STORAGE_KEY);
+      if (cachedData) {
+        const parsedCacheData = JSON.parse(cachedData);
+        if (Array.isArray(parsedCacheData)) {
+          return parsedCacheData;
+        }
+      }
+    } catch (error) {
+      console.log("Unable to parse data.");
+    }
+
+    return EXAMPLE_RECIPES;
+  });
 
   const [selectedStatusFilters, setSelectedStatusFilters] = useState(new Set());
   const [selectedTypeFilters, setSelectedTypeFilters] = useState(new Set());
   const [selectedSort, setSelectedSort] = useState(SORT_AS_ADDED);
+
+  useEffect(() => {
+    localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(recipes));
+  }, [recipes]);
 
   const visibleRecipes = recipes.filter((recipe) => {
     return (
