@@ -109,9 +109,9 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 
 ### 5. Ingredients and notes
 
-- [ ] A recipe can have optional ingredients and free-text notes
-- [ ] They're hidden by default and can be expanded
-- [ ] Recipes without them (including older saved ones) still display correctly
+- [x] A recipe can have optional ingredients and free-text notes
+- [x] They're hidden by default and can be expanded
+- [x] Recipes without them (including older saved ones) still display correctly
 
 ### 6. Theme
 

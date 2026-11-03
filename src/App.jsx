@@ -10,15 +10,12 @@ import {
   SORT_RATING,
   SORT_AS_ADDED,
   RECIPES_STORAGE_KEY,
+  EMPTY_RECIPE,
 } from "./constants";
 import { EXAMPLE_RECIPES } from "./data/exampleRecipes";
 
 function AddRecipeForm({ onFormSubmit }) {
-  const [newRecipe, setNewRecipe] = useState({
-    name: "",
-    type: "",
-    status: "",
-  });
+  const [newRecipe, setNewRecipe] = useState(EMPTY_RECIPE);
 
   function handleNameChange(e) {
     setNewRecipe({ ...newRecipe, name: e.target.value });
@@ -32,6 +29,14 @@ function AddRecipeForm({ onFormSubmit }) {
     setNewRecipe({ ...newRecipe, status: e.target.value });
   }
 
+  function handleIngredientChange(e) {
+    setNewRecipe({ ...newRecipe, ingredients: e.target.value });
+  }
+
+  function handleNoteChange(e) {
+    setNewRecipe({ ...newRecipe, notes: e.target.value });
+  }
+
   function handleFormSubmit(e) {
     e.preventDefault();
 
@@ -42,7 +47,7 @@ function AddRecipeForm({ onFormSubmit }) {
 
     const newRecipeId = crypto.randomUUID();
     onFormSubmit({ id: newRecipeId, ...newRecipe });
-    setNewRecipe({ name: "", status: "", type: "" });
+    setNewRecipe(EMPTY_RECIPE);
   }
 
   return (
@@ -98,6 +103,21 @@ function AddRecipeForm({ onFormSubmit }) {
           );
         })}
       </fieldset>
+      <div>
+        <label>
+          Ingredients:
+          <textarea
+            value={newRecipe.ingredients}
+            onChange={handleIngredientChange}
+          />
+        </label>
+      </div>
+      <div>
+        <label>
+          Notes:
+          <textarea value={newRecipe.notes} onChange={handleNoteChange} />
+        </label>
+      </div>
       <button type="submit">Submit</button>
     </form>
   );
@@ -107,6 +127,8 @@ function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
   const [draft, setDraft] = useState({
     name: originalRecipe.name,
     type: originalRecipe.type,
+    ingredients: originalRecipe.ingredients ?? "",
+    notes: originalRecipe.notes ?? "",
   });
 
   function handleFormSubmit(e) {
@@ -154,6 +176,26 @@ function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
           </select>
         </label>
       </div>
+      <div>
+        <label>
+          Ingredients:
+          <textarea
+            value={draft.ingredients}
+            onChange={(e) =>
+              setDraft({ ...draft, ingredients: e.target.value })
+            }
+          />
+        </label>
+      </div>
+      <div>
+        <label>
+          Notes:
+          <textarea
+            value={draft.notes}
+            onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
+          />
+        </label>
+      </div>
       <button type="button" onClick={onCancel}>
         Cancel
       </button>
@@ -189,6 +231,24 @@ function RecipeList({
           </button>
         )}
       </p>
+
+      {(recipe.ingredients?.trim() || recipe.notes?.trim()) && (
+        <details>
+          <summary>Details</summary>
+          {recipe.ingredients?.trim() && (
+            <div>
+              <b>Ingredients</b>
+              <p style={{ whiteSpace: "pre-line" }}>{recipe.ingredients}</p>
+            </div>
+          )}
+          {recipe.notes?.trim() && (
+            <div>
+              <b>Notes</b>
+              <p style={{ whiteSpace: "pre-line" }}>{recipe.notes}</p>
+            </div>
+          )}
+        </details>
+      )}
 
       {recipe.status === STATUS_MADE_IT && (
         <RecipeRating

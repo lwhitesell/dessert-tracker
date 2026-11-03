@@ -1,3 +1,11 @@
+export const EMPTY_RECIPE = {
+  name: "",
+  type: "",
+  status: "",
+  ingredients: "",
+  notes: "",
+};
+
 export const STATUS_WANT_TO_TRY = "want-to-try";
 export const STATUS_MADE_IT = "made-it";
 
