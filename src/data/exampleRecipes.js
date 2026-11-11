@@ -75,4 +75,40 @@ export const EXAMPLE_RECIPES = [
     rating: 5,
   },
   { id: 17, name: "éclairs", type: "pastry", status: STATUS_WANT_TO_TRY },
+  {
+    id: 18,
+    name: "Banoffee pie",
+    type: "pie",
+    status: STATUS_MADE_IT,
+    rating: 4,
+    ingredients:
+      "Digestive biscuit base\n4 bananas\nCondensed milk caramel\nWhipped cream",
+  },
+  {
+    id: 19,
+    name: "Chocolate lava cakes",
+    type: "cake",
+    status: STATUS_WANT_TO_TRY,
+    notes:
+      "Saw this on a baking show.\nBake about 12 minutes so the center stays molten.\nServe straight away.",
+  },
+  {
+    id: 20,
+    name: "Cinnamon sugar churros",
+    type: "pastry",
+    status: STATUS_MADE_IT,
+    rating: 5,
+    ingredients:
+      "1 cup water\n2 tbsp sugar\n1/2 tsp salt\n2 tbsp oil\n1 cup flour\nOil for frying\nCinnamon sugar for rolling",
+    notes:
+      "Pipe straight into the hot oil.\nRoll in cinnamon sugar while still warm.\nBetter with a chocolate dipping sauce.",
+  },
+  {
+    id: 21,
+    name: "Plain shortbread",
+    type: "cookie",
+    status: STATUS_WANT_TO_TRY,
+    ingredients: "Butter\nSugar\nFlour",
+    notes: "   ",
+  },
 ];

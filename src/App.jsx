@@ -13,6 +13,7 @@ import {
   EMPTY_RECIPE,
 } from "./constants";
 import { EXAMPLE_RECIPES } from "./data/exampleRecipes";
+import "./App.css";
 
 function AddRecipeForm({ onFormSubmit }) {
   const [newRecipe, setNewRecipe] = useState(EMPTY_RECIPE);
@@ -51,75 +52,93 @@ function AddRecipeForm({ onFormSubmit }) {
   }
 
   return (
-    <form onSubmit={handleFormSubmit}>
-      <div>
-        <label htmlFor="recipe-name">Recipe Name: </label>
-        <input
-          type="text"
-          id="recipe-name"
-          name="recipe-name"
-          value={newRecipe.name}
-          onChange={handleNameChange}
-          required
-        />
-      </div>
-      <div>
-        <label htmlFor="type-select">Recipe Type: </label>
-        <select
-          name="recipe-types"
-          id="type-select"
-          value={newRecipe.type}
-          onChange={handleTypeChange}
-          required
-        >
-          <option value="">Please choose a recipe type</option>
-          {TYPE_OPTIONS.map((type) => {
-            return (
-              <option key={type.value} value={type.value}>
-                {type.label}
-              </option>
-            );
-          })}
-        </select>
-      </div>
+    <div className="card">
+      <h2 className="card-heading">Add a recipe</h2>
+      <form onSubmit={handleFormSubmit} className="card-body">
+        <div>
+          <label className="field-label">
+            Recipe Name
+            <input
+              type="text"
+              name="recipe-name"
+              value={newRecipe.name}
+              onChange={handleNameChange}
+              required
+              className="field field-single-line"
+            />
+          </label>
+        </div>
+        <div>
+          <label className="field-label">
+            Recipe Type
+            <select
+              name="recipe-types"
+              value={newRecipe.type}
+              onChange={handleTypeChange}
+              required
+              className="field field-single-line"
+            >
+              <option value="">Please choose a recipe type</option>
+              {TYPE_OPTIONS.map((type) => {
+                return (
+                  <option key={type.value} value={type.value}>
+                    {type.label}
+                  </option>
+                );
+              })}
+            </select>
+          </label>
+        </div>
 
-      <fieldset>
-        <legend>Select a status: </legend>
-        {STATUS_OPTIONS.map((status) => {
-          return (
-            <div key={status.value}>
-              <label>
-                <input
-                  type="radio"
-                  name="status"
-                  value={status.value}
-                  checked={newRecipe.status === status.value}
-                  onChange={handleStatusChange}
-                  required
-                />
-                {status.label}
-              </label>
-            </div>
-          );
-        })}
-      </fieldset>
-      <div>
-        <label>
-          Ingredients:
-          <textarea
-            value={newRecipe.ingredients}
-            onChange={handleIngredientChange}
-          />
-        </label>
-      </div>
-      <div>
-        <label>
-          Notes:
-          <textarea value={newRecipe.notes} onChange={handleNoteChange} />
-        </label>
-      </div>
-      <button type="submit">Submit</button>
-    </form>
+        <fieldset className="fieldset">
+          <legend className="field-label legend">Select a status </legend>
+          <div className="field-options">
+            {STATUS_OPTIONS.map((status) => {
+              return (
+                <div key={status.value}>
+                  <label className="option-label">
+                    <input
+                      type="radio"
+                      name="status"
+                      value={status.value}
+                      checked={newRecipe.status === status.value}
+                      onChange={handleStatusChange}
+                      required
+                      className="field-option"
+                    />
+                    {status.label}
+                  </label>
+                </div>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div>
+          <label className="field-label">
+            Ingredients:
+            <textarea
+              value={newRecipe.ingredients}
+              onChange={handleIngredientChange}
+              className="field field-multi-line"
+            />
+          </label>
+        </div>
+        <div>
+          <label className="field-label">
+            Notes:
+            <textarea
+              value={newRecipe.notes}
+              onChange={handleNoteChange}
+              className="field field-multi-line"
+            />
+          </label>
+        </div>
+        <button type="submit" className="button primary-button">
+          Submit
+        </button>
+      </form>
+    </div>
   );
 }
 
@@ -143,9 +162,9 @@ function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
   }
 
   return (
-    <form onSubmit={handleFormSubmit}>
+    <form onSubmit={handleFormSubmit} className="edit-form">
       <div>
-        <label>
+        <label className="field-label">
           Recipe Name:
           <input
             type="text"
@@ -153,17 +172,19 @@ function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             required
+            className="field field-single-line"
           />
         </label>
       </div>
       <div>
-        <label>
+        <label className="field-label">
           Recipe Type:
           <select
             name="recipe-types"
             value={draft.type}
             onChange={(e) => setDraft({ ...draft, type: e.target.value })}
             required
+            className="field field-single-line"
           >
             <option value="">Please choose a recipe type</option>
             {TYPE_OPTIONS.map((type) => {
@@ -177,29 +198,39 @@ function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
         </label>
       </div>
       <div>
-        <label>
+        <label className="field-label">
           Ingredients:
           <textarea
             value={draft.ingredients}
             onChange={(e) =>
               setDraft({ ...draft, ingredients: e.target.value })
             }
+            className="field field-multi-line"
           />
         </label>
       </div>
       <div>
-        <label>
+        <label className="field-label">
           Notes:
           <textarea
             value={draft.notes}
             onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
+            className="field field-multi-line"
           />
         </label>
       </div>
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
-      <button type="submit">Save</button>
+      <div className="button-group">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="button secondary-button"
+        >
+          Cancel
+        </button>
+        <button type="submit" className="button primary-button">
+          Save
+        </button>
+      </div>
     </form>
   );
 }
@@ -214,41 +245,23 @@ function RecipeList({
   const [recipeBeingEditedId, setRecipeBeingEditedId] = useState(null);
 
   const recipeListItems = recipes.map((recipe) => (
-    <li key={recipe.id}>
-      <h2>{recipe.name}</h2>
-      <p>
-        Type:{" "}
-        {TYPE_OPTIONS.find((type) => type.value === recipe.type)?.label ??
-          recipe.type}
-      </p>
-      <p>
-        Status:{" "}
-        {STATUS_OPTIONS.find((status) => status.value === recipe.status)
-          ?.label ?? recipe.status}
-        {recipe.status === STATUS_WANT_TO_TRY && (
-          <button type="button" onClick={() => onStatusUpdate(recipe.id)}>
-            Recipe Made
-          </button>
-        )}
-      </p>
-
-      {(recipe.ingredients?.trim() || recipe.notes?.trim()) && (
-        <details>
-          <summary>Details</summary>
-          {recipe.ingredients?.trim() && (
-            <div>
-              <b>Ingredients</b>
-              <p style={{ whiteSpace: "pre-line" }}>{recipe.ingredients}</p>
-            </div>
-          )}
-          {recipe.notes?.trim() && (
-            <div>
-              <b>Notes</b>
-              <p style={{ whiteSpace: "pre-line" }}>{recipe.notes}</p>
-            </div>
-          )}
-        </details>
-      )}
+    <li key={recipe.id} className="card">
+      <h2 className="card-heading">{recipe.name}</h2>
+      <div className="recipe-info-container">
+        <span className="badge type-badge">
+          {TYPE_OPTIONS.find((type) => type.value === recipe.type)?.label ??
+            recipe.type}
+        </span>
+        <span
+          className={`badge ${
+            STATUS_OPTIONS.find((status) => status.value === recipe.status)
+              ?.value ?? recipe.status
+          }-badge`}
+        >
+          {STATUS_OPTIONS.find((status) => status.value === recipe.status)
+            ?.label ?? recipe.status}
+        </span>
+      </div>
 
       {recipe.status === STATUS_MADE_IT && (
         <RecipeRating
@@ -257,14 +270,55 @@ function RecipeList({
           rating={recipe.rating}
         />
       )}
-      {recipeBeingEditedId !== recipe.id && (
-        <button type="button" onClick={() => setRecipeBeingEditedId(recipe.id)}>
-          Edit
-        </button>
+
+      {(recipe.ingredients?.trim() || recipe.notes?.trim()) && (
+        <details className="recipe-details">
+          <summary className="recipe-summary">Details</summary>
+          <div className="recipe-details-body">
+            {recipe.ingredients?.trim() && (
+              <div>
+                <h3 className="recipe-details-heading">Ingredients</h3>
+                <p className="recipe-details-content">{recipe.ingredients}</p>
+              </div>
+            )}
+            {recipe.notes?.trim() && (
+              <div>
+                <h3 className="recipe-details-heading">Notes</h3>
+                <p className="recipe-details-content">{recipe.notes}</p>
+              </div>
+            )}
+          </div>
+        </details>
       )}
-      <button type="button" onClick={() => onDelete(recipe.id)}>
-        Delete
-      </button>
+
+      {recipeBeingEditedId !== recipe.id && (
+        <div className="button-group">
+          {recipe.status === STATUS_WANT_TO_TRY && (
+            <button
+              type="button"
+              onClick={() => onStatusUpdate(recipe.id)}
+              className="button primary-button"
+            >
+              Recipe Made
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setRecipeBeingEditedId(recipe.id)}
+            className="button secondary-button"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(recipe.id)}
+            className="button danger-button"
+          >
+            Delete
+          </button>
+        </div>
+      )}
+
       {recipeBeingEditedId === recipe.id && (
         <EditRecipeForm
           originalRecipe={recipe}
@@ -278,7 +332,7 @@ function RecipeList({
     </li>
   ));
 
-  return <ul>{recipeListItems}</ul>;
+  return <ul className="recipe-list">{recipeListItems}</ul>;
 }
 
 function RecipeRating({ onRatingChange, recipeId, rating }) {
@@ -287,22 +341,25 @@ function RecipeRating({ onRatingChange, recipeId, rating }) {
   }
 
   return (
-    <fieldset>
-      <legend>Rating:</legend>
-      {RECIPE_RATINGS.map((recipeRating) => {
-        return (
-          <label key={recipeRating}>
-            <input
-              type="radio"
-              name={recipeId + "-rating"}
-              value={recipeRating}
-              onChange={handleRatingChange}
-              checked={rating === recipeRating}
-            />
-            {recipeRating}
-          </label>
-        );
-      })}
+    <fieldset className="fieldset">
+      <legend className="field-label legend">Rating:</legend>
+      <div className="rating-group">
+        {RECIPE_RATINGS.map((recipeRating) => {
+          return (
+            <label key={recipeRating} className="option-label">
+              <input
+                type="radio"
+                name={recipeId + "-rating"}
+                value={recipeRating}
+                onChange={handleRatingChange}
+                checked={rating === recipeRating}
+                className="field-option"
+              />
+              {recipeRating}
+            </label>
+          );
+        })}
+      </div>
     </fieldset>
   );
 }
@@ -313,22 +370,23 @@ function RecipeFilter({ legend, filters, selections, onFilterUpdate }) {
   }
 
   const filterInputs = filters.map((filter) => (
-    <label key={filter.value}>
+    <label key={filter.value} className="option-label">
       <input
         type="checkbox"
         name="filter"
         onChange={handleFilterUpdate}
         value={filter.value}
         checked={selections.has(filter.value)}
+        className="field-option"
       />
       {filter.label}
     </label>
   ));
 
   return (
-    <fieldset>
-      <legend>{legend}</legend>
-      {filterInputs}
+    <fieldset className="fieldset filter-fieldset">
+      <legend className="field-label legend">{legend}</legend>
+      <div className="field-options">{filterInputs}</div>
     </fieldset>
   );
 }
@@ -387,67 +445,84 @@ function App() {
   );
 
   return (
-    <>
-      <h1>Dessert Tracker</h1>
+    <main className="main">
+      <h1 className="page-header">Dessert Tracker</h1>
+      <div className="recipe-stats-container">
+        <span className="recipe-stat-card">
+          Recipes made:
+          <span className="recipe-stat">{recipesMade.length}</span>
+        </span>
+        <span className="recipe-stat-card">
+          Recipes to try:
+          <span className="recipe-stat">{recipesToTry.length}</span>
+        </span>
+      </div>
+
       <AddRecipeForm
         onFormSubmit={(recipe) => setRecipes([...recipes, recipe])}
       />
-      <RecipeFilter
-        legend={"Filter by Status"}
-        filters={STATUS_OPTIONS}
-        selections={selectedStatusFilters}
-        onFilterUpdate={(newFilter) => {
-          setSelectedStatusFilters((prevFilters) => {
-            const newFilters = new Set(prevFilters);
-            prevFilters.has(newFilter)
-              ? newFilters.delete(newFilter)
-              : newFilters.add(newFilter);
-            return newFilters;
-          });
-        }}
-      />
-      <RecipeFilter
-        legend={"Filter by Type"}
-        filters={TYPE_OPTIONS}
-        selections={selectedTypeFilters}
-        onFilterUpdate={(newFilter) => {
-          setSelectedTypeFilters((prevFilters) => {
-            const newFilters = new Set(prevFilters);
-            prevFilters.has(newFilter)
-              ? newFilters.delete(newFilter)
-              : newFilters.add(newFilter);
-            return newFilters;
-          });
-        }}
-      />
-      <button
-        type="button"
-        onClick={() => {
-          setSelectedStatusFilters(new Set());
-          setSelectedTypeFilters(new Set());
-        }}
-      >
-        Clear filters
-      </button>
-      <div>
-        <label>
-          Sort by:
-          <select
-            name="sort-behavior"
-            value={selectedSort}
-            onChange={(e) => setSelectedSort(e.target.value)}
-          >
-            {SORT_OPTIONS.map((sortOption) => (
-              <option key={sortOption.value} value={sortOption.value}>
-                {sortOption.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <div>
-        <span>Recipes made: {recipesMade.length} </span>
-        <span>Recipes to try: {recipesToTry.length}</span>
+
+      <div className="card">
+        <h2 className="card-heading">Filter and sort</h2>
+        <div className="card-body">
+          <RecipeFilter
+            legend={"Filter by Status"}
+            filters={STATUS_OPTIONS}
+            selections={selectedStatusFilters}
+            onFilterUpdate={(newFilter) => {
+              setSelectedStatusFilters((prevFilters) => {
+                const newFilters = new Set(prevFilters);
+                prevFilters.has(newFilter)
+                  ? newFilters.delete(newFilter)
+                  : newFilters.add(newFilter);
+                return newFilters;
+              });
+            }}
+          />
+          <RecipeFilter
+            legend={"Filter by Type"}
+            filters={TYPE_OPTIONS}
+            selections={selectedTypeFilters}
+            onFilterUpdate={(newFilter) => {
+              setSelectedTypeFilters((prevFilters) => {
+                const newFilters = new Set(prevFilters);
+                prevFilters.has(newFilter)
+                  ? newFilters.delete(newFilter)
+                  : newFilters.add(newFilter);
+                return newFilters;
+              });
+            }}
+          />
+
+          <div className="sort-row">
+            <label className="field-label">
+              Sort by
+              <select
+                name="sort-behavior"
+                value={selectedSort}
+                onChange={(e) => setSelectedSort(e.target.value)}
+                className="field field-single-line"
+              >
+                {SORT_OPTIONS.map((sortOption) => (
+                  <option key={sortOption.value} value={sortOption.value}>
+                    {sortOption.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedStatusFilters(new Set());
+                setSelectedTypeFilters(new Set());
+              }}
+              className="button secondary-button"
+            >
+              Clear filters
+            </button>
+          </div>
+        </div>
       </div>
 
       {visibleRecipes.length === 0 && recipes.length > 0 && (
@@ -494,7 +569,7 @@ function App() {
           }}
         />
       )}
-    </>
+    </main>
   );
 }
 

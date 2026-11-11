@@ -115,17 +115,17 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 
 ### 6. Theme
 
-- [ ] A consistent palette (a cozy Stardew-style one, maybe)
-- [ ] Text is readable against its background
-- [ ] The layout works at phone width
-- [ ] Every control can be used by keyboard, and focus is visible
+- [x] A consistent palette (a cozy Stardew-style one, maybe)
+- [x] Text is readable against its background
+- [x] The layout works at phone width
+- [x] Every control can be used by keyboard, and focus is visible
 - No functional changes.
 
 ### Cross-cutting
 
-- [ ] Every v1 acceptance item still passes
-- [ ] No warnings or errors in the browser console
-- [ ] Each feature is its own commit
+- [x] Every v1 acceptance item still passes
+- [x] No warnings or errors in the browser console
+- [x] Each feature is its own commit
 
 **Suggested order:** stats, sorting, saving, editing, ingredients and notes, theme.
 
