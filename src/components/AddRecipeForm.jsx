@@ -102,7 +102,7 @@ export function AddRecipeForm({ onFormSubmit }) {
 
         <div>
           <label className="field-label">
-            Ingredients:
+            Ingredients
             <textarea
               value={newRecipe.ingredients}
               onChange={handleIngredientChange}
@@ -112,7 +112,7 @@ export function AddRecipeForm({ onFormSubmit }) {
         </div>
         <div>
           <label className="field-label">
-            Notes:
+            Notes
             <textarea
               value={newRecipe.notes}
               onChange={handleNoteChange}

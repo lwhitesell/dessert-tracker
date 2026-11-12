@@ -185,7 +185,10 @@ function App() {
           onRecipeEdit={(recipeId, changes) => {
             const updatedRecipes = recipes.map((recipe) => {
               if (recipe.id === recipeId) {
-                return { ...recipe, ...changes };
+                const updatedRecipe = { ...recipe, ...changes };
+                return updatedRecipe.status === STATUS_WANT_TO_TRY
+                  ? { ...updatedRecipe, rating: undefined }
+                  : updatedRecipe;
               } else {
                 return recipe;
               }

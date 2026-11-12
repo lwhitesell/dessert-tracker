@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { TYPE_OPTIONS } from "../constants";
+import { TYPE_OPTIONS, STATUS_OPTIONS } from "../constants";
 
 export function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
   const [draft, setDraft] = useState({
     name: originalRecipe.name,
     type: originalRecipe.type,
+    status: originalRecipe.status,
     ingredients: originalRecipe.ingredients ?? "",
     notes: originalRecipe.notes ?? "",
   });
@@ -24,7 +25,7 @@ export function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
     <form onSubmit={handleFormSubmit} className="edit-form">
       <div>
         <label className="field-label">
-          Recipe Name:
+          Recipe Name
           <input
             type="text"
             name="recipe-name"
@@ -37,7 +38,7 @@ export function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
       </div>
       <div>
         <label className="field-label">
-          Recipe Type:
+          Recipe Type
           <select
             name="recipe-types"
             value={draft.type}
@@ -56,9 +57,36 @@ export function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
           </select>
         </label>
       </div>
+
+      <fieldset className="fieldset">
+        <legend className="field-label legend">Select a status</legend>
+        <div className="field-options">
+          {STATUS_OPTIONS.map((status) => {
+            return (
+              <div key={status.value}>
+                <label className="option-label">
+                  <input
+                    type="radio"
+                    name="edit-status"
+                    value={status.value}
+                    checked={draft.status === status.value}
+                    onChange={(e) =>
+                      setDraft({ ...draft, status: e.target.value })
+                    }
+                    required
+                    className="field-option"
+                  />
+                  {status.label}
+                </label>
+              </div>
+            );
+          })}
+        </div>
+      </fieldset>
+
       <div>
         <label className="field-label">
-          Ingredients:
+          Ingredients
           <textarea
             value={draft.ingredients}
             onChange={(e) =>
@@ -70,7 +98,7 @@ export function EditRecipeForm({ originalRecipe, onCancel, onSave }) {
       </div>
       <div>
         <label className="field-label">
-          Notes:
+          Notes
           <textarea
             value={draft.notes}
             onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
