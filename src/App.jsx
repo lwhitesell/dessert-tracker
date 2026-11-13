@@ -151,11 +151,15 @@ function App() {
       </div>
 
       {visibleRecipes.length === 0 && recipes.length > 0 && (
-        <p>There are no recipes that match the current filters.</p>
+        <p className="empty-state">
+          There are no recipes that match the current filters.
+        </p>
       )}
 
       {recipes.length === 0 ? (
-        <p>There are no recipes. Add your first one now! </p>
+        <p className="empty-state">
+          There are no recipes yet. Add your first one now!
+        </p>
       ) : (
         <RecipeList
           recipes={sortedRecipes}

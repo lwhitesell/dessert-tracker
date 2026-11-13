@@ -261,3 +261,12 @@
 .recipe-details-content {
   white-space: pre-line;
 }
+
+/* EMPTY STATE */
+.empty-state {
+  padding: 1.5rem;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--color-text-muted);
+}

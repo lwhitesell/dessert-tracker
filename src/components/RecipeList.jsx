@@ -25,12 +25,7 @@ export function RecipeList({
           {TYPE_OPTIONS.find((type) => type.value === recipe.type)?.label ??
             recipe.type}
         </span>
-        <span
-          className={`badge ${
-            STATUS_OPTIONS.find((status) => status.value === recipe.status)
-              ?.value ?? recipe.status
-          }-badge`}
-        >
+        <span className={`badge ${recipe.status}-badge`}>
           {STATUS_OPTIONS.find((status) => status.value === recipe.status)
             ?.label ?? recipe.status}
         </span>
