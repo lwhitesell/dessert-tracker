@@ -4,7 +4,6 @@ import {
   STATUS_WANT_TO_TRY,
   STATUS_OPTIONS,
   TYPE_OPTIONS,
-  SORT_OPTIONS,
   SORT_NAME,
   SORT_RATING,
   SORT_AS_ADDED,
@@ -14,6 +13,7 @@ import { AddRecipeForm } from "./components/AddRecipeForm";
 import { RecipeFilter } from "./components/RecipeFilter";
 import { RecipeList } from "./components/RecipeList";
 import { EXAMPLE_RECIPES } from "./data/exampleRecipes";
+import { RecipeSort } from "./components/RecipeSort";
 import "./App.css";
 
 function App() {
@@ -69,6 +69,30 @@ function App() {
     (recipe) => recipe.status === STATUS_WANT_TO_TRY,
   );
 
+  function toggleFilter(filterValue, setFilters) {
+    setFilters((prevFilters) => {
+      const newFilters = new Set(prevFilters);
+
+      if (prevFilters.has(filterValue)) {
+        newFilters.delete(filterValue);
+      } else {
+        newFilters.add(filterValue);
+      }
+      return newFilters;
+    });
+  }
+
+  function updateRecipe(recipeId, changes) {
+    const updatedRecipes = recipes.map((recipe) => {
+      if (recipe.id === recipeId) {
+        return { ...recipe, ...changes };
+      } else {
+        return recipe;
+      }
+    });
+    setRecipes(updatedRecipes);
+  }
+
   return (
     <main className="main">
       <h1 className="page-header">Dessert Tracker</h1>
@@ -94,48 +118,23 @@ function App() {
             legend={"Filter by Status"}
             filters={STATUS_OPTIONS}
             selections={selectedStatusFilters}
-            onFilterUpdate={(newFilter) => {
-              setSelectedStatusFilters((prevFilters) => {
-                const newFilters = new Set(prevFilters);
-                prevFilters.has(newFilter)
-                  ? newFilters.delete(newFilter)
-                  : newFilters.add(newFilter);
-                return newFilters;
-              });
-            }}
+            onFilterUpdate={(filterValue) =>
+              toggleFilter(filterValue, setSelectedStatusFilters)
+            }
           />
           <RecipeFilter
             legend={"Filter by Type"}
             filters={TYPE_OPTIONS}
             selections={selectedTypeFilters}
-            onFilterUpdate={(newFilter) => {
-              setSelectedTypeFilters((prevFilters) => {
-                const newFilters = new Set(prevFilters);
-                prevFilters.has(newFilter)
-                  ? newFilters.delete(newFilter)
-                  : newFilters.add(newFilter);
-                return newFilters;
-              });
-            }}
+            onFilterUpdate={(filterValue) =>
+              toggleFilter(filterValue, setSelectedTypeFilters)
+            }
           />
-
           <div className="sort-row">
-            <label className="field-label">
-              Sort by
-              <select
-                name="sort-behavior"
-                value={selectedSort}
-                onChange={(e) => setSelectedSort(e.target.value)}
-                className="field field-single-line"
-              >
-                {SORT_OPTIONS.map((sortOption) => (
-                  <option key={sortOption.value} value={sortOption.value}>
-                    {sortOption.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-
+            <RecipeSort
+              selectedSort={selectedSort}
+              onSelect={setSelectedSort}
+            />
             <button
               type="button"
               onClick={() => {
@@ -166,38 +165,19 @@ function App() {
           onDelete={(recipeId) => {
             setRecipes(recipes.filter((recipe) => recipe.id !== recipeId));
           }}
-          onStatusUpdate={(recipeId) => {
-            const updatedRecipes = recipes.map((recipe) => {
-              if (recipe.id === recipeId) {
-                return { ...recipe, status: STATUS_MADE_IT };
-              } else {
-                return recipe;
-              }
-            });
-            setRecipes(updatedRecipes);
-          }}
-          onRatingChange={(recipeId, rating) => {
-            const updatedRecipes = recipes.map((recipe) => {
-              if (recipe.id === recipeId) {
-                return { ...recipe, rating: rating };
-              } else {
-                return recipe;
-              }
-            });
-            setRecipes(updatedRecipes);
-          }}
+          onStatusUpdate={(recipeId) =>
+            updateRecipe(recipeId, { status: STATUS_MADE_IT })
+          }
+          onRatingChange={(recipeId, rating) =>
+            updateRecipe(recipeId, { rating: rating })
+          }
           onRecipeEdit={(recipeId, changes) => {
-            const updatedRecipes = recipes.map((recipe) => {
-              if (recipe.id === recipeId) {
-                const updatedRecipe = { ...recipe, ...changes };
-                return updatedRecipe.status === STATUS_WANT_TO_TRY
-                  ? { ...updatedRecipe, rating: undefined }
-                  : updatedRecipe;
-              } else {
-                return recipe;
-              }
-            });
-            setRecipes(updatedRecipes);
+            const finalChanges =
+              changes.status === STATUS_WANT_TO_TRY
+                ? { ...changes, rating: undefined }
+                : changes;
+
+            updateRecipe(recipeId, finalChanges);
           }}
         />
       )}
