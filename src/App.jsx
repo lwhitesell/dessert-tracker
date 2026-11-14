@@ -27,7 +27,7 @@ function App() {
         }
       }
     } catch (error) {
-      console.log("Unable to parse data.");
+      console.error("Unable to parse data.");
     }
 
     return EXAMPLE_RECIPES;
@@ -98,11 +98,11 @@ function App() {
       <h1 className="page-header">Dessert Tracker</h1>
       <div className="recipe-stats-container">
         <span className="recipe-stat-card">
-          Recipes made:
+          Recipes made
           <span className="recipe-stat">{recipesMade.length}</span>
         </span>
         <span className="recipe-stat-card">
-          Recipes to try:
+          Recipes to try
           <span className="recipe-stat">{recipesToTry.length}</span>
         </span>
       </div>

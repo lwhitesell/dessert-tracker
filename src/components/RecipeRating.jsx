@@ -7,7 +7,7 @@ export function RecipeRating({ onRatingChange, recipeId, rating }) {
 
   return (
     <fieldset className="fieldset">
-      <legend className="field-label legend">Rating:</legend>
+      <legend className="field-label legend">Rating</legend>
       <div className="rating-group">
         {RECIPE_RATINGS.map((recipeRating) => {
           return (
