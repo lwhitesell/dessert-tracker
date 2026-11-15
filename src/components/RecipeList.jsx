@@ -16,6 +16,7 @@ export function RecipeList({
   onRecipeEdit,
 }) {
   const [recipeBeingEditedId, setRecipeBeingEditedId] = useState(null);
+  const [recipeBeingDeletedId, setRecipeBeingDeletedId] = useState(null);
 
   const recipeListItems = recipes.map((recipe) => (
     <li key={recipe.id} className="card">
@@ -59,33 +60,40 @@ export function RecipeList({
         </details>
       )}
 
-      {recipeBeingEditedId !== recipe.id && (
-        <div className="button-group">
-          {recipe.status === STATUS_WANT_TO_TRY && (
+      {recipeBeingEditedId !== recipe.id &&
+        recipeBeingDeletedId !== recipe.id && (
+          <div className="button-group">
+            {recipe.status === STATUS_WANT_TO_TRY && (
+              <button
+                type="button"
+                onClick={() => onStatusUpdate(recipe.id)}
+                className="button primary-button"
+              >
+                Recipe Made
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => onStatusUpdate(recipe.id)}
-              className="button primary-button"
+              onClick={() => {
+                setRecipeBeingEditedId(recipe.id);
+                setRecipeBeingDeletedId(null);
+              }}
+              className="button secondary-button"
             >
-              Recipe Made
+              Edit
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => setRecipeBeingEditedId(recipe.id)}
-            className="button secondary-button"
-          >
-            Edit
-          </button>
-          <button
-            type="button"
-            onClick={() => onDelete(recipe.id)}
-            className="button danger-button"
-          >
-            Delete
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={() => {
+                setRecipeBeingDeletedId(recipe.id);
+                setRecipeBeingEditedId(null);
+              }}
+              className="button danger-button"
+            >
+              Delete
+            </button>
+          </div>
+        )}
 
       {recipeBeingEditedId === recipe.id && (
         <EditRecipeForm
@@ -96,6 +104,30 @@ export function RecipeList({
             setRecipeBeingEditedId(null);
           }}
         />
+      )}
+
+      {recipeBeingDeletedId === recipe.id && (
+        <div className="delete-confirmation">
+          <p className="delete-confirmation-message">
+            Delete "{recipe.name}"? This cannot be undone.
+          </p>
+          <div className="button-group">
+            <button
+              type="button"
+              onClick={() => setRecipeBeingDeletedId(null)}
+              className="button secondary-button"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={() => onDelete(recipe.id)}
+              className="button danger-solid-button"
+            >
+              Delete recipe
+            </button>
+          </div>
+        </div>
       )}
     </li>
   ));
