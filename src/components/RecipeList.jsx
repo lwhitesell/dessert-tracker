@@ -7,6 +7,7 @@ import {
 } from "../constants";
 import { RecipeRating } from "./RecipeRating";
 import { EditRecipeForm } from "./EditRecipeForm";
+import { DeleteRecipeConfirmation } from "./DeleteRecipeConfirmation";
 
 export function RecipeList({
   recipes,
@@ -107,27 +108,11 @@ export function RecipeList({
       )}
 
       {recipeBeingDeletedId === recipe.id && (
-        <div className="delete-confirmation">
-          <p className="delete-confirmation-message">
-            Delete "{recipe.name}"? This cannot be undone.
-          </p>
-          <div className="button-group">
-            <button
-              type="button"
-              onClick={() => setRecipeBeingDeletedId(null)}
-              className="button secondary-button"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={() => onDelete(recipe.id)}
-              className="button danger-solid-button"
-            >
-              Delete recipe
-            </button>
-          </div>
-        </div>
+        <DeleteRecipeConfirmation
+          recipeName={recipe.name}
+          onConfirm={() => onDelete(recipe.id)}
+          onCancel={() => setRecipeBeingDeletedId(null)}
+        />
       )}
     </li>
   ));
