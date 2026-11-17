@@ -9,6 +9,13 @@ import { RecipeRating } from "./RecipeRating";
 import { EditRecipeForm } from "./EditRecipeForm";
 import { DeleteRecipeConfirmation } from "./DeleteRecipeConfirmation";
 
+const MODE_EDITING = "editing";
+const MODE_DELETING = "deleting";
+const NO_ACTIVE_RECIPE = {
+  recipeId: null,
+  mode: null,
+};
+
 export function RecipeList({
   recipes,
   onDelete,
@@ -16,8 +23,7 @@ export function RecipeList({
   onRatingChange,
   onRecipeEdit,
 }) {
-  const [recipeBeingEditedId, setRecipeBeingEditedId] = useState(null);
-  const [recipeBeingDeletedId, setRecipeBeingDeletedId] = useState(null);
+  const [activeRecipe, setActiveRecipe] = useState(NO_ACTIVE_RECIPE);
 
   const recipeListItems = recipes.map((recipe) => (
     <li key={recipe.id} className="card">
@@ -61,59 +67,58 @@ export function RecipeList({
         </details>
       )}
 
-      {recipeBeingEditedId !== recipe.id &&
-        recipeBeingDeletedId !== recipe.id && (
-          <div className="button-group">
-            {recipe.status === STATUS_WANT_TO_TRY && (
-              <button
-                type="button"
-                onClick={() => onStatusUpdate(recipe.id)}
-                className="button primary-button"
-              >
-                Recipe Made
-              </button>
-            )}
+      {activeRecipe.recipeId !== recipe.id && (
+        <div className="button-group">
+          {recipe.status === STATUS_WANT_TO_TRY && (
             <button
               type="button"
-              onClick={() => {
-                setRecipeBeingEditedId(recipe.id);
-                setRecipeBeingDeletedId(null);
-              }}
-              className="button secondary-button"
+              onClick={() => onStatusUpdate(recipe.id)}
+              className="button primary-button"
             >
-              Edit
+              Recipe Made
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setRecipeBeingDeletedId(recipe.id);
-                setRecipeBeingEditedId(null);
-              }}
-              className="button danger-button"
-            >
-              Delete
-            </button>
-          </div>
+          )}
+          <button
+            type="button"
+            onClick={() =>
+              setActiveRecipe({ recipeId: recipe.id, mode: MODE_EDITING })
+            }
+            className="button secondary-button"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setActiveRecipe({ recipeId: recipe.id, mode: MODE_DELETING })
+            }
+            className="button danger-button"
+          >
+            Delete
+          </button>
+        </div>
+      )}
+
+      {activeRecipe.mode === MODE_EDITING &&
+        activeRecipe.recipeId === recipe.id && (
+          <EditRecipeForm
+            originalRecipe={recipe}
+            onCancel={() => setActiveRecipe(NO_ACTIVE_RECIPE)}
+            onSave={(changes) => {
+              onRecipeEdit(recipe.id, changes);
+              setActiveRecipe(NO_ACTIVE_RECIPE);
+            }}
+          />
         )}
 
-      {recipeBeingEditedId === recipe.id && (
-        <EditRecipeForm
-          originalRecipe={recipe}
-          onCancel={() => setRecipeBeingEditedId(null)}
-          onSave={(changes) => {
-            onRecipeEdit(recipe.id, changes);
-            setRecipeBeingEditedId(null);
-          }}
-        />
-      )}
-
-      {recipeBeingDeletedId === recipe.id && (
-        <DeleteRecipeConfirmation
-          recipeName={recipe.name}
-          onConfirm={() => onDelete(recipe.id)}
-          onCancel={() => setRecipeBeingDeletedId(null)}
-        />
-      )}
+      {activeRecipe.mode === MODE_DELETING &&
+        activeRecipe.recipeId === recipe.id && (
+          <DeleteRecipeConfirmation
+            recipeName={recipe.name}
+            onConfirm={() => onDelete(recipe.id)}
+            onCancel={() => setActiveRecipe(NO_ACTIVE_RECIPE)}
+          />
+        )}
     </li>
   ));
 
