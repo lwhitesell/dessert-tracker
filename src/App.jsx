@@ -27,7 +27,7 @@ function App() {
         }
       }
     } catch (error) {
-      console.error("Unable to parse data.");
+      console.error("Unable to load data.", error);
     }
 
     return EXAMPLE_RECIPES;
@@ -38,7 +38,11 @@ function App() {
   const [selectedSort, setSelectedSort] = useState(SORT_AS_ADDED);
 
   useEffect(() => {
-    localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(recipes));
+    try {
+      localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(recipes));
+    } catch (error) {
+      console.error("Unable to save data.", error);
+    }
   }, [recipes]);
 
   const visibleRecipes = recipes.filter((recipe) => {
