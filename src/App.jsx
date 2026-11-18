@@ -119,7 +119,8 @@ function App() {
         <h2 className="card-heading">Filter and sort</h2>
         <div className="card-body">
           <RecipeFilter
-            legend={"Filter by Status"}
+            legend="Filter by Status"
+            name="status-filter"
             filters={STATUS_OPTIONS}
             selections={selectedStatusFilters}
             onFilterUpdate={(filterValue) =>
@@ -127,7 +128,8 @@ function App() {
             }
           />
           <RecipeFilter
-            legend={"Filter by Type"}
+            legend="Filter by Type"
+            name="type-filter"
             filters={TYPE_OPTIONS}
             selections={selectedTypeFilters}
             onFilterUpdate={(filterValue) =>

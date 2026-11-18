@@ -1,4 +1,10 @@
-export function RecipeFilter({ legend, filters, selections, onFilterUpdate }) {
+export function RecipeFilter({
+  legend,
+  name,
+  filters,
+  selections,
+  onFilterUpdate,
+}) {
   function handleFilterUpdate(e) {
     onFilterUpdate(e.target.value);
   }
@@ -7,7 +13,7 @@ export function RecipeFilter({ legend, filters, selections, onFilterUpdate }) {
     <label key={filter.value} className="option-label">
       <input
         type="checkbox"
-        name="filter"
+        name={name}
         onChange={handleFilterUpdate}
         value={filter.value}
         checked={selections.has(filter.value)}
