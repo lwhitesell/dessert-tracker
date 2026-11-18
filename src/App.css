@@ -1,4 +1,8 @@
-/* MAIN BODY */
+/*************************************
+ *              SHARED               *
+ *************************************/
+
+/* PAGE LAYOUT */
 .main {
   max-width: 720px;
   margin: 0 auto;
@@ -8,20 +12,14 @@
   gap: 1.5rem;
 }
 
-/* PAGE HEADER */
-.page-header {
-  font-size: 2.5rem;
-  font-weight: 400;
-}
-
-/* BASE CARDS */
+/* CARDS */
 .card {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-large);
   box-shadow: 0 3px 0 rgba(64, 41, 47, 0.12);
   padding: 1.5rem;
 }
@@ -38,7 +36,7 @@
   gap: 1rem;
 }
 
-/* FORMS */
+/* FORM FIELDS */
 .field-label {
   display: flex;
   flex-direction: column;
@@ -49,7 +47,7 @@
 
 .field {
   border: 1.5px solid var(--color-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   background-color: var(--color-input-bg);
   color: var(--color-text);
   font-weight: 400;
@@ -60,6 +58,10 @@
   padding: 0 0.75rem;
 }
 
+.field-select {
+  padding-right: 2.25rem;
+}
+
 .field-multi-line {
   min-height: 96px;
   padding: 0.625rem 0.75rem;
@@ -67,11 +69,6 @@
 
 .fieldset {
   border: none;
-}
-
-.filter-fieldset {
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 1rem;
 }
 
 .legend {
@@ -97,28 +94,13 @@
   cursor: pointer;
 }
 
-.edit-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  border-top: 1px solid var(--color-border);
-  padding-top: 1rem;
-}
-
-.sort-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
 /* BUTTONS */
 .button {
   width: fit-content;
   min-height: 44px;
   padding: 0 1.25rem;
   border: 1.5px solid;
-  border-radius: 8px;
+  border-radius: var(--radius-small);
   font-weight: 600;
 }
 
@@ -171,11 +153,14 @@
   flex-wrap: wrap;
 }
 
-/* RECIPES */
-.recipe-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+/*************************************
+ *           PAGE SECTIONS           *
+ *************************************/
+
+/* PAGE HEADER */
+.page-header {
+  font-size: 2.5rem;
+  font-weight: 400;
 }
 
 /* RECIPE STATS */
@@ -193,15 +178,44 @@
   background-color: var(--color-stat-bg);
   color: var(--color-stat-text);
   border: 1px solid var(--color-stat-border);
-  border-radius: 16px;
+  border-radius: var(--radius-large);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .recipe-stat {
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
+}
+
+/* FILTER AND SORT */
+.sort-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-fieldset {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  padding: 1.5rem;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-medium);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* RECIPE LIST */
+.recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 /* RECIPE BADGES */
@@ -214,14 +228,14 @@
 .badge {
   width: fit-content;
   padding: 0.125rem 0.75rem;
+  border: 1px solid transparent;
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .type-badge {
-  padding: 0.0625rem 0.7rem;
-  border: 1px solid var(--color-border-strong);
+  border-color: var(--color-border-strong);
   color: var(--color-text-muted);
 }
 
@@ -273,6 +287,15 @@
   white-space: pre-line;
 }
 
+/* EDIT RECIPE FORM */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
 /* DELETE RECIPE CONFIRMATION */
 .delete-confirmation {
   display: flex;
@@ -284,13 +307,4 @@
 
 .delete-confirmation-message {
   font-weight: 600;
-}
-
-/* EMPTY STATE */
-.empty-state {
-  padding: 1.5rem;
-  border: 1.5px dashed var(--color-border-strong);
-  border-radius: 12px;
-  text-align: center;
-  color: var(--color-text-muted);
 }

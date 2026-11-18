@@ -24,7 +24,7 @@ export function RecipeFormFields({ recipe, onRecipeUpdate }) {
             value={recipe.type}
             onChange={(e) => onRecipeUpdate({ type: e.target.value })}
             required
-            className="field field-single-line"
+            className="field field-single-line field-select"
           >
             <option value="">Please choose a recipe type</option>
             {TYPE_OPTIONS.map((type) => {

@@ -1,5 +1,6 @@
-/* COLOR PALETTE */
+/* VARIABLES */
 :root {
+  /* COLOR PALETTE */
   --color-background: #eedce0;
   --color-surface: #f9f1f3;
   --color-text: #40292f;
@@ -20,6 +21,15 @@
   --color-made-text: #2f5240;
   --color-want-bg: #f4ddc9;
   --color-want-text: #6e3f22;
+
+  /* FONT FAMILY */
+  --font-heading: Georgia, "Times New Roman", Times, serif;
+  --font-body: system-ui, sans-serif;
+
+  /* BORDER RADIUS */
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 16px;
 }
 
 /* RESET */
@@ -31,12 +41,17 @@
   padding: 0;
 }
 
+ul {
+  list-style: none;
+}
+
+/* BASE STYLES */
 body {
   background-color: var(--color-background);
   color: var(--color-text);
   line-height: 1.5;
   font-size: 16px;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 h1,
@@ -45,14 +60,19 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: Georgia, "Times New Roman", Times, serif;
+  font-family: var(--font-heading);
 }
 
+/* FORM DEFAULTS */
 input,
 button,
 textarea,
 select {
   font: inherit;
+}
+
+textarea {
+  resize: vertical;
 }
 
 button,
@@ -62,6 +82,15 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c6570' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 0.75rem auto;
+  background-position: right 0.75rem center;
+}
+
+/* INTERACTION STATES */
 input:focus-visible,
 button:focus-visible,
 textarea:focus-visible,
@@ -79,12 +108,4 @@ textarea:hover {
 
 summary:hover {
   text-decoration: underline;
-}
-
-textarea {
-  resize: vertical;
-}
-
-ul {
-  list-style: none;
 }
