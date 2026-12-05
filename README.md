@@ -8,8 +8,9 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 
 ## Status
 
-- **Version 1:** feature-complete. Acceptance run still to do (see below).
-- **Version 2:** in progress, starting with stats.
+- **Version 1:** done.
+- **Version 2:** done.
+- **Version 3:** planned. This is the "make it a real, usable app" round.
 
 ---
 
@@ -127,60 +128,99 @@ A React app for saving dessert recipes I want to try, rating the ones I've made,
 - [x] No warnings or errors in the browser console
 - [x] Each feature is its own commit
 
-**Suggested order:** stats, sorting, saving, editing, ingredients and notes, theme.
+---
+
+## Version 3 Requirements
+
+The goal: stop being a demo and become something I'd actually use, while practicing the second half of React (reducers, context, custom hooks, tests, fetching data).
+
+### 1. Start empty, with optional samples
+
+- [ ] A first visit with nothing saved shows an empty list, not the example recipes
+- [ ] The empty state has a "Load sample recipes" button
+- [ ] The button only shows when the list is completely empty
+- [ ] Loading adds the samples, and afterward the button is gone
+- [ ] Deleting everything and refreshing stays empty, and the button is available again
+- [ ] Recipes someone already saved are never replaced
+- [ ] No duplicate ids or React key warnings after loading the samples
+
+### 2. Export and import
+
+- [ ] "Export" downloads all recipes (not only the filtered ones) as a `.json` file with the date in its name
+- [ ] The file includes everything: ratings, ingredients, and notes
+- [ ] "Import" lets me choose a `.json` file
+- [ ] Importing replaces the current list, after a confirmation that says how many recipes will be replaced
+- [ ] A bad file is rejected with a clear message and changes nothing: not JSON, not a list, items missing an id, name, type, or status, or unknown type or status values
+- [ ] Exporting and then importing gives back identical data
+- [ ] Imported recipes are still there after a refresh
+
+### 3. Clear all
+
+- [ ] A "Clear all recipes" button, shown only when there are recipes
+- [ ] It asks for confirmation, then empties the list
+- [ ] The empty list persists after a refresh
+
+### 4. Reducer and context
+
+- [ ] One reducer function handles every change: add, delete, mark as made, rate, edit, load samples, replace all (import), and clear
+- [ ] The reducer is a pure function in its own file
+- [ ] Context provides the recipes and `dispatch`, so handlers are no longer passed down through props
+- [ ] Every earlier acceptance item still passes
+
+### 5. A custom hook for saving
+
+- [ ] Loading and saving to `localStorage` live in a custom hook in its own file
+- [ ] `App` no longer contains the storage code
+- [ ] The same protections remain: missing, broken, and wrong-shaped saved data
+
+### 6. Tests
+
+- [ ] A test runner is set up, and one command runs everything
+- [ ] Reducer tests: add, delete, edit keeps the id and rating, a rating is removed when a recipe goes back to "want to try"
+- [ ] Loader tests: nothing saved, broken text, valid text that isn't a list
+- [ ] Component tests: a whitespace-only name is rejected, the two filters combine, the empty states show correctly
+
+### 7. Dessert ideas from an API
+
+- [ ] Pick a free recipe API (check its current docs first)
+- [ ] A search box that shows results
+- [ ] Loading, error, and no-results states
+- [ ] An outdated response never overwrites a newer search
+- [ ] "Add to my list" puts an idea into the recipe list as "want to try"
+
+### Cross-cutting
+
+- [ ] Every v1 and v2 acceptance item still passes
+- [ ] No warnings or errors in the browser console
+- [ ] Each feature is its own commit
+
+**Suggested order:** 1, 2, 3 (visible improvements), then 4 and 5 (the refactors, with the earlier features as a safety net), then 6, then 7, then 8.
+
+### Ideas for later
+
+- Recipe detail pages with React Router, with filters kept in the URL
+- Converting the project to TypeScript
+- Undo after deleting
+- Dark mode by swapping the color variables
+- A shopping list built from the ingredients of the recipes I want to try
 
 ---
 
 ## Decisions Made So Far
 
-- Each recipe has an id, a name, a type, a status, and an optional rating (a number from 1 to 5; no rating means unrated).
+- Each recipe has an id, a name, a type, a status, and optionally a rating (a number from 1 to 5; no rating means unrated), ingredients, and notes.
 - The id is created once, when the recipe is submitted, and never changes.
 - Stored values for type and status are short ids (like `cookie` and `made-it`). Labels are only for display, and both come from option lists defined once.
 - Filters: within one filter, a recipe matches if it has any selected value. Across the two filters, it must match both. An empty selection means no restriction.
 - Recipes and both filter selections live in `App`. Child components report what the user did through props, and `App` decides how the data changes.
 - The visible list is calculated while rendering from the full list and the selections. Nothing filtered is stored.
-
----
-
-## Concepts This Project Should Teach Me
-
-Check these off when I've hit them in real code and can explain them in my own words.
-
-- [ ] Props and passing data down
-- [ ] State, and why updating it triggers a render
-- [ ] State as a snapshot
-- [ ] Never mutating state: always producing a new array, object, or Set
-- [ ] Keys in lists, and why they must be stable
-- [ ] Controlled inputs (text, select, radio, checkbox)
-- [ ] Conditional rendering
-- [ ] Derived data: computing lists and counts during render instead of storing extra state
-- [ ] Deciding where state should live
-- [ ] Passing handler functions down so children can report changes up
-- [ ] Hook rules (top level, same order every render)
-- [ ] Passing a function versus calling it
-- [ ] Sorting without changing the original array
-- [ ] `useEffect` and browser storage (for saving)
-
----
-
-## Rules for Myself
-
-- Get it working ugly first. **Style last.**
-- Build **one requirement at a time** and test it before moving on.
-- When stuck, write down **what I expected vs. what actually happened** before asking for help.
-- Ask for hints, not answers.
-- Commit to Git after each working feature.
-
----
-
-## Setup and Git Checklist
-
-- [x] Node.js installed
-- [x] Vite React project created and running
-- [x] Starter demo removed, page title and favicon updated
-- [x] `git init`, with `node_modules` ignored
-- [x] First commit made
-- [ ] (Optional) Repo pushed to GitHub
+- Only made recipes can have a rating. Setting a recipe back to "want to try" removes its rating, and that rule lives in `App`'s edit handler.
+- The edit form owns the name, type, status, ingredients, and notes. It never touches the id or the rating.
+- Stats count all recipes and ignore the filters.
+- Sorting applies after filtering, works on a copy, and puts unrated recipes last when sorting by rating.
+- Ingredients and notes show in one collapsed "Details" section on each recipe.
+- Saved recipes live in `localStorage`. Missing, broken, or wrong-shaped saved data falls back to the examples. A saved empty list stays empty.
+- Palette (dusty rose and sage): background `#eedce0`, surface `#f9f1f3`, text `#40292f`, primary `#4f7a6a`, danger `#a8483c`.
 
 ---
 
@@ -188,26 +228,10 @@ Check these off when I've hit them in real code and can explain them in my own w
 
 - `index.html`: provides the empty root `div` and loads `main.jsx`. Rarely touched.
 - `src/main.jsx`: mounts `App` into the root `div`. Rarely touched.
-- `src/App.jsx` and components below it: where the real work happens.
-
----
-
-## Build Log
-
-| Date | What I did | What I learned |
-| ---- | ---------- | -------------- |
-|      |            |                |
-
-## Bugs I've Hit and What They Turned Out to Be
-
-Write each one in my own words. Good material for interviews.
-
-| Symptom | Cause | How I found it |
-| ------- | ----- | -------------- |
-|         |       |                |
-
----
-
-## Questions to Bring Back
+- `src/App.jsx`: owns the recipes, the filter and sort state, and the handlers.
+- `src/components/`: AddRecipeForm, EditRecipeForm, RecipeFilter, RecipeList, RecipeRating.
+- `src/constants.js`: status, type, sort, and rating options, plus the storage key.
+- `src/data/exampleRecipes.js`: the sample recipes.
+- `src/index.css` and `src/App.css`: the palette variables and all styles.
 
 -
