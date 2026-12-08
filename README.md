@@ -219,7 +219,8 @@ The goal: stop being a demo and become something I'd actually use, while practic
 - Stats count all recipes and ignore the filters.
 - Sorting applies after filtering, works on a copy, and puts unrated recipes last when sorting by rating.
 - Ingredients and notes show in one collapsed "Details" section on each recipe.
-- Saved recipes live in `localStorage`. Missing, broken, or wrong-shaped saved data falls back to the examples. A saved empty list stays empty.
+- Saved recipes live in localStorage. Missing, broken, or wrong-shaped saved data falls back to an empty list. A saved empty list stays empty.
+- The app starts empty. Sample recipes load only from a button in the empty state, so they can never replace saved recipes.
 - Palette (dusty rose and sage): background `#eedce0`, surface `#f9f1f3`, text `#40292f`, primary `#4f7a6a`, danger `#a8483c`.
 
 ---
@@ -229,7 +230,7 @@ The goal: stop being a demo and become something I'd actually use, while practic
 - `index.html`: provides the empty root `div` and loads `main.jsx`. Rarely touched.
 - `src/main.jsx`: mounts `App` into the root `div`. Rarely touched.
 - `src/App.jsx`: owns the recipes, the filter and sort state, and the handlers.
-- `src/components/`: AddRecipeForm, EditRecipeForm, RecipeFilter, RecipeList, RecipeRating.
+- `src/components/`: AddRecipeForm, EditRecipeForm, RecipeFormFields (the fields both forms share), RecipeList, RecipeRating, DeleteRecipeConfirmation, RecipeFilter, RecipeSort.
 - `src/constants.js`: status, type, sort, and rating options, plus the storage key.
 - `src/data/exampleRecipes.js`: the sample recipes.
 - `src/index.css` and `src/App.css`: the palette variables and all styles.

@@ -204,6 +204,11 @@
 
 /* EMPTY STATE */
 .empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  background-color: var(--color-surface);
   padding: 1.5rem;
   border: 1.5px dashed var(--color-border-strong);
   border-radius: var(--radius-medium);

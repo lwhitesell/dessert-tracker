@@ -30,13 +30,14 @@ function App() {
       console.error("Unable to load data.", error);
     }
 
-    return EXAMPLE_RECIPES;
+    return [];
   });
 
   const [selectedStatusFilters, setSelectedStatusFilters] = useState(new Set());
   const [selectedTypeFilters, setSelectedTypeFilters] = useState(new Set());
   const [selectedSort, setSelectedSort] = useState(SORT_AS_ADDED);
 
+  // Save recipes to localStorage whenever they change, so they're still there after a refresh.
   useEffect(() => {
     try {
       localStorage.setItem(RECIPES_STORAGE_KEY, JSON.stringify(recipes));
@@ -162,9 +163,16 @@ function App() {
       )}
 
       {recipes.length === 0 ? (
-        <p className="empty-state">
-          There are no recipes yet. Add your first one now!
-        </p>
+        <div className="empty-state">
+          <p>There are no recipes yet. Add your first one now!</p>
+          <button
+            type="button"
+            onClick={() => setRecipes(EXAMPLE_RECIPES)}
+            className="button secondary-button"
+          >
+            Load sample recipes
+          </button>
+        </div>
       ) : (
         <RecipeList
           recipes={sortedRecipes}
